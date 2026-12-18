@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Deep Thought",
+  "version": "1.0.0",
+  "version_name": "V1.0.0",
+  "description": "基于决策模型与多模态大语言模型（LLM）的自动化阅卷浮窗扩展，支持概率分流、多模型混搭终审与智学网深度适配。",
+  "icons": {
+    "16": "src/assets/icons/icon-16.png",
+    "32": "src/assets/icons/icon-32.png",
+    "48": "src/assets/icons/icon-48.png",
+    "128": "src/assets/icons/icon-128.png"
+  },
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "optional_host_permissions": ["https://*/*"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*", "https://*.zhixue.com/*"],
+  "action": {
+    "default_title": "打开 Deep Thought 阅卷浮窗",
+    "default_icon": {
+      "16": "src/assets/icons/icon-16.png",
+      "32": "src/assets/icons/icon-32.png",
+      "48": "src/assets/icons/icon-48.png",
+      "128": "src/assets/icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/extension/background.js",
+    "type": "module"
+  }
+}

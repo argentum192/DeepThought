@@ -1,0 +1,16 @@
+.env
+*.env
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crx
+*.zip
+.tmp-*
+node_modules/
+dist/
+release/
+.DS_Store
+Thumbs.db
+tests/live-results.json
