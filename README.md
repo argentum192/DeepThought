@@ -3,7 +3,7 @@
 > **基于决策模型（Decision Model）与多模态大语言模型（LLM）分层协同的自动化阅卷程序** · Chrome Manifest V3 独立浮窗扩展
 
 ![Version](https://img.shields.io/badge/Version-V1.0.0-2563eb)
-![License](https://img.shields.io/badge/License-Apache--2.0-059669)
+[![License: Apache 2.0-NC](https://img.shields.io/badge/License-Apache%202.0--NC-green.svg)](LICENSE)
 ![Chrome](https://img.shields.io/badge/Chrome-MV3%20%E2%89%A5116-0f172a)
 ![Architecture](https://img.shields.io/badge/Architecture-Decision%20Model%20%2B%20Multi--LLM-7c3aed)
 
@@ -131,8 +131,8 @@ npm run format:check  # 检查代码格式（需先 npm install 安装 Prettier�
 
 ---
 
-## 开源协议
+## 许可证
 
-本项目基于 [Apache License 2.0](LICENSE) 开源协议发布。
+本项目基于 [Apache 2.0-NC](LICENSE) 许可证发布。
 
 Copyright © 2026 [argentum192](https://github.com/argentum192)
