@@ -16,6 +16,21 @@ export function safeError(error) {
     );
 }
 
+export function isSupportedZhixueUrl(rawUrl) {
+  try {
+    const url = new URL(rawUrl);
+    return (
+      url.protocol === 'https:' &&
+      (url.hostname === 'zhixue.com' || url.hostname.endsWith('.zhixue.com')) &&
+      (url.pathname.startsWith('/webmarking/') ||
+        url.pathname === '/htm-container-web' ||
+        url.pathname.startsWith('/htm-container-web/'))
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function createConnection(api, report = () => {}, { sourceTabId } = {}) {
   let windowId;
   let lastCapture = 0;
@@ -35,15 +50,8 @@ export function createConnection(api, report = () => {}, { sourceTabId } = {}) {
     if (expected != null && windowId != null && tab.windowId !== windowId)
       throw new Error('阅卷标签已移到其他窗口，请重新检查连接。');
     windowId = tab.windowId;
-    if (tab.url) {
-      const url = new URL(tab.url);
-      if (
-        url.protocol !== 'https:' ||
-        !(url.hostname === 'zhixue.com' || url.hostname.endsWith('.zhixue.com')) ||
-        !url.pathname.startsWith('/webmarking/')
-      )
-        throw new Error('当前标签页不是智学网阅卷页，请切回“个人阅卷”。');
-    }
+    if (tab.url && !isSupportedZhixueUrl(tab.url))
+      throw new Error('当前标签页不是智学网阅卷页，请切回“个人阅卷”。');
     // 成功查询 URL 不能证明脚本有权执行；始终实际验证页面。
     if (expected == null) await inspect(tab, 'context');
     return tab;
