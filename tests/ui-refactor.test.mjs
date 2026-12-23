@@ -19,9 +19,11 @@ test('brand identity, modular CSS assets and clean copy are applied consistently
   const layoutCss = readFileSync(new URL('../src/ui/styles/layout.css', import.meta.url), 'utf8');
   const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url), 'utf8'));
 
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+
   assert.equal(manifest.name, 'Deep Thought');
-  assert.equal(manifest.version, '1.0.0');
-  assert.equal(manifest.version_name, 'V1.0.0');
+  assert.equal(manifest.version, version);
+  assert.equal(manifest.version_name, `V${version}`);
   assert(!manifest.name.includes('化学阅卷'));
   assert(html.includes('<title>Deep Thought</title>'));
   assert(html.includes('<h1>Deep Thought</h1>'));
