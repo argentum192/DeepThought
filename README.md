@@ -2,7 +2,7 @@
 
 > **基于决策模型（Decision Model）与多模态大语言模型（LLM）分层协同的自动化阅卷程序** · Chrome Manifest V3 独立浮窗扩展
 
-![Version](https://img.shields.io/badge/Version-V1.0.0-2563eb)
+[![Version](https://img.shields.io/github/v/release/argentum192/DeepThought?label=Version&color=2563eb)](https://github.com/argentum192/DeepThought/releases/latest)
 [![License: Apache 2.0-NC](https://img.shields.io/badge/License-Apache%202.0--NC-green.svg)](LICENSE)
 ![Chrome](https://img.shields.io/badge/Chrome-MV3%20%E2%89%A5116-0f172a)
 ![Architecture](https://img.shields.io/badge/Architecture-Decision%20Model%20%2B%20Multi--LLM-7c3aed)
@@ -67,8 +67,8 @@
 
 ### 方式一：通过 GitHub Releases 安装（推荐）
 
-1. 前往本仓库右侧 [**Releases**](https://github.com/argentum192/DeepThought/releases) 页面，下载最新版本的 **`DeepThought-V1.0.0-chrome.zip`**。
-2. 将压缩包解压到本地固定文件夹（例如 `D:\Extensions\DeepThought-V1.0.0`），确保文件夹内直接包含 `manifest.json` 和 `src/`。
+1. 前往 [**最新 Release**](https://github.com/argentum192/DeepThought/releases/latest) 页面，在 Assets 中下载名为 **`DeepThought-V*-chrome.zip`** 的 Chrome 扩展安装包（`*` 为当前版本号），而非 Source code 压缩包。
+2. 将压缩包解压到本地固定文件夹（例如 `D:\Extensions\DeepThought`），确保文件夹内直接包含 `manifest.json` 和 `src/`。
 3. 打开 Chrome（需 Chrome 116 及以上版本），地址栏访问 `chrome://extensions/`，开启右上角 **「开发者模式」**。
 4. 点击 **「加载已解压的扩展程序」**，选择刚刚解压出的文件夹即可完成安装。
 
